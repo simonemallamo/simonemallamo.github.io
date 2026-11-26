@@ -1,6 +1,6 @@
 const CONTACT_EMAIL = "mallamo.simone@gmail.com";
 // Chiave di Web3Forms (web3forms.com): è pubblica per natura, serve solo a sapere a quale email inoltrare i messaggi.
-const WEB3FORMS_KEY = "";
+const WEB3FORMS_KEY = "070a9db1-fe8d-47d6-b1da-efb452ec5d16";
 const LANGS = ["it", "en", "es"];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Foto: un percorso locale (es. "assets/progetti/.../01.jpg") oppure un ID Unsplash segnaposto.
