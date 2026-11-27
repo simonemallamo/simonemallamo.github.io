@@ -250,17 +250,32 @@ pins.forEach((pin, i) => pin.addEventListener("click", () => {
 }));
 
 /* ---------- Chi sono: una foto per luogo, con il paese in oro dietro ---------- */
-// Nessuna animazione: clic/tocco o pallini per passare da una foto all'altra.
+// Le foto cambiano da sole ogni pochi secondi (solo quando la sezione è sullo schermo);
+// clic/tocco o pallini per passare subito a un'altra foto.
 const aboutFrame = document.querySelector(".jt-frame");
 if (aboutFrame) {
   const items = [...aboutFrame.querySelectorAll(".jt-item")];
   const dots = el("div", "place-dots");
-  let active = 0;
-  const show = (index) => {
+  const ABOUT_INTERVAL = 3000;
+  let active = 0, timer = 0, onScreen = false;
+  const restart = () => {
+    clearInterval(timer);
+    timer = onScreen && !document.hidden ? setInterval(() => show(active + 1, false), ABOUT_INTERVAL) : 0;
+  };
+  const show = (index, manual = true) => {
     active = (index + items.length) % items.length;
     items.forEach((item, i) => item.classList.toggle("is-active", i === active));
     [...dots.children].forEach((dot, i) => dot.setAttribute("aria-current", String(i === active)));
+    if (manual) restart();
   };
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    // Quando la sezione si avvicina carico subito tutte le foto, così il cambio non mostra vuoti.
+    if (onScreen) aboutFrame.querySelectorAll("img[loading='lazy']").forEach((img) => { img.loading = "eager"; });
+    restart();
+  }, { threshold: 0.3 })
+    .observe(aboutFrame);
+  document.addEventListener("visibilitychange", restart);
   items.forEach((_, i) => {
     const dot = el("button");
     dot.type = "button";
